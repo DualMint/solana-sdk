@@ -1,0 +1,38 @@
+{
+  "name": "@dualmint/solana-sdk",
+  "version": "0.3.0",
+  "description": "TypeScript client for DualMint machine pools on Solana: read pools, buy units, claim USDC yield.",
+  "license": "MIT",
+  "homepage": "https://github.com/DualMint/solana-sdk#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DualMint/solana-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DualMint/solana-sdk/issues"
+  },
+  "type": "module",
+  "main": "./browser.js",
+  "types": "./browser.d.ts",
+  "exports": {
+    ".": {
+      "types": "./browser.d.ts",
+      "default": "./browser.js"
+    },
+    "./idl.json": "./idl/dm_market.json"
+  },
+  "sideEffects": false,
+  "dependencies": {
+    "@anchor-lang/core": "1.2.2",
+    "@solana/spl-token": "0.4.15",
+    "bn.js": "5.2.5",
+    "buffer": "6.0.3",
+    "@types/bn.js": "5.2.0"
+  },
+  "peerDependencies": {
+    "@solana/web3.js": "^1.98.0"
+  },
+  "engines": {
+    "node": ">=20.10"
+  }
+}

@@ -1,0 +1,8218 @@
+{
+  "address": "2JFCqpNb6Ng2Uj2gHQmdHyajSAJd5zRTRkHrgcc6b4C2",
+  "metadata": {
+    "name": "dm_market",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "DualMint marketplace for fractional machine NFTs"
+  },
+  "instructions": [
+    {
+      "name": "accept_admin",
+      "discriminator": [
+        112,
+        42,
+        45,
+        90,
+        116,
+        181,
+        13,
+        170
+      ],
+      "accounts": [
+        {
+          "name": "pending_admin",
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "accept_proceeds_recipient",
+      "docs": [
+        "The pool's proceeds recipient signs once to accept the role. Proceeds",
+        "cannot be released before (audit 2026-11, P-L3)."
+      ],
+      "discriminator": [
+        54,
+        12,
+        154,
+        242,
+        209,
+        78,
+        64,
+        157
+      ],
+      "accounts": [
+        {
+          "name": "proceeds_recipient",
+          "signer": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.pool_id",
+                "account": "Pool"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "add_payment_mint",
+      "discriminator": [
+        122,
+        149,
+        9,
+        186,
+        21,
+        201,
+        60,
+        241
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint",
+          "docs": [
+            "Legacy SPL Token or Token-2022 mint. Extensions are screened in the handler."
+          ]
+        },
+        {
+          "name": "payment_mint",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  121,
+                  109,
+                  101,
+                  110,
+                  116,
+                  95,
+                  109,
+                  105,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "min_order_notional",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "allow_offcurve_owner",
+      "discriminator": [
+        172,
+        158,
+        106,
+        19,
+        227,
+        208,
+        84,
+        183
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner_allowlist",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  119,
+                  110,
+                  101,
+                  114,
+                  95,
+                  97,
+                  108,
+                  108,
+                  111,
+                  119
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "owner",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "amend_provenance",
+      "docs": [
+        "Admin issues a new certificate version; earlier versions stay on chain."
+      ],
+      "discriminator": [
+        230,
+        0,
+        230,
+        105,
+        54,
+        154,
+        2,
+        20
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.pool_id",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "provenance_record",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": {
+              "name": "ProvenanceArgs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "buy_primary",
+      "discriminator": [
+        89,
+        86,
+        227,
+        49,
+        41,
+        118,
+        66,
+        248
+      ],
+      "accounts": [
+        {
+          "name": "buyer",
+          "signer": true
+        },
+        {
+          "name": "payer",
+          "docs": [
+            "Pays account rent and may be the transaction's fee payer. It can be",
+            "the user or a sponsor such as DualMint; it gets no rights over the",
+            "user's units or money. DESIGN 6.8."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.pool_id",
+                "account": "Pool"
+              }
+            ]
+          },
+          "relations": [
+            "phase"
+          ]
+        },
+        {
+          "name": "phase",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  104,
+                  97,
+                  115,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "phase.index",
+                "account": "SalePhase"
+              }
+            ]
+          }
+        },
+        {
+          "name": "receipt",
+          "docs": [
+            "Tracks this wallet's purchases in this phase. Only ever incremented and",
+            "never closed, so `init_if_needed` cannot be abused to reset it."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  99,
+                  101,
+                  105,
+                  112,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "phase"
+              },
+              {
+                "kind": "account",
+                "path": "buyer"
+              }
+            ]
+          }
+        },
+        {
+          "name": "issuer_position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.issuer",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "buyer_position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "buyer"
+              }
+            ]
+          }
+        },
+        {
+          "name": "kyc_record",
+          "docs": [
+            "Required when the pool has KYC switched on."
+          ],
+          "optional": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  107,
+                  121,
+                  99
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "buyer"
+              }
+            ]
+          }
+        },
+        {
+          "name": "unit_mint",
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "unit_vault",
+          "docs": [
+            "through `utils::token`."
+          ],
+          "writable": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "buyer_unit_account",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "buyer"
+              },
+              {
+                "kind": "account",
+                "path": "unit_token_program"
+              },
+              {
+                "kind": "account",
+                "path": "unit_mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "payment_mint",
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "buyer_payment_account",
+          "writable": true
+        },
+        {
+          "name": "sale_vault",
+          "docs": [
+            "Holds the payment until the pool is funded (then released) or fails",
+            "(then refunded). DESIGN 6.3a."
+          ],
+          "writable": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "unit_token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "payment_token_program"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": {
+              "name": "BuyPrimaryArgs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "cancel_bid",
+      "docs": [
+        "Maker cancels a buy order, or anyone cancels it once expired."
+      ],
+      "discriminator": [
+        40,
+        243,
+        190,
+        217,
+        208,
+        253,
+        86,
+        206
+      ],
+      "accounts": [
+        {
+          "name": "caller",
+          "docs": [
+            "The maker, or anyone once the order has expired."
+          ],
+          "signer": true
+        },
+        {
+          "name": "payer",
+          "docs": [
+            "Pays for the maker's payment account if it has to be created. The",
+            "caller or a sponsor."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "maker",
+          "relations": [
+            "order"
+          ]
+        },
+        {
+          "name": "rent_payer",
+          "writable": true
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.pool_id",
+                "account": "Pool"
+              }
+            ]
+          },
+          "relations": [
+            "order"
+          ]
+        },
+        {
+          "name": "order",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  114,
+                  100,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "order.maker",
+                "account": "Order"
+              },
+              {
+                "kind": "account",
+                "path": "order.order_id",
+                "account": "Order"
+              }
+            ]
+          }
+        },
+        {
+          "name": "maker_position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "maker"
+              }
+            ]
+          }
+        },
+        {
+          "name": "payment_mint",
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "bid_vault",
+          "writable": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "maker_payment_account",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "maker"
+              },
+              {
+                "kind": "account",
+                "path": "payment_token_program"
+              },
+              {
+                "kind": "account",
+                "path": "payment_mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "payment_token_program"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "cancel_listing",
+      "docs": [
+        "Maker cancels a sell order, or anyone cancels it once expired."
+      ],
+      "discriminator": [
+        41,
+        183,
+        50,
+        232,
+        230,
+        233,
+        157,
+        70
+      ],
+      "accounts": [
+        {
+          "name": "caller",
+          "docs": [
+            "The maker, or anyone once the order has expired."
+          ],
+          "signer": true
+        },
+        {
+          "name": "payer",
+          "docs": [
+            "Pays for the maker's unit account if it has to be re-created. The",
+            "caller or a sponsor."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "maker",
+          "relations": [
+            "order"
+          ]
+        },
+        {
+          "name": "rent_payer",
+          "writable": true
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.pool_id",
+                "account": "Pool"
+              }
+            ]
+          },
+          "relations": [
+            "order"
+          ]
+        },
+        {
+          "name": "order",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  114,
+                  100,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "order.maker",
+                "account": "Order"
+              },
+              {
+                "kind": "account",
+                "path": "order.order_id",
+                "account": "Order"
+              }
+            ]
+          }
+        },
+        {
+          "name": "maker_position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "maker"
+              }
+            ]
+          }
+        },
+        {
+          "name": "unit_mint",
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "unit_vault",
+          "docs": [
+            "`utils::token`."
+          ],
+          "writable": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "maker_unit_account",
+          "docs": [
+            "A holder can close their unit account once it is empty, so it may need",
+            "to be created again here."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "maker"
+              },
+              {
+                "kind": "account",
+                "path": "unit_token_program"
+              },
+              {
+                "kind": "account",
+                "path": "unit_mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "unit_token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "claim",
+      "docs": [
+        "The owner collects their own yield."
+      ],
+      "discriminator": [
+        62,
+        198,
+        214,
+        193,
+        213,
+        159,
+        108,
+        210
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "owner",
+          "docs": [
+            "token account through their seeds."
+          ]
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.pool_id",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "payment_mint",
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "yield_vault",
+          "writable": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "owner_payment_account",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "owner"
+              },
+              {
+                "kind": "account",
+                "path": "payment_token_program"
+              },
+              {
+                "kind": "account",
+                "path": "payment_mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "payment_token_program"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "claim_for",
+      "docs": [
+        "Anyone pays an owner's yield into that owner's own token account."
+      ],
+      "discriminator": [
+        245,
+        67,
+        97,
+        44,
+        59,
+        223,
+        144,
+        1
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "owner",
+          "docs": [
+            "token account through their seeds."
+          ]
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.pool_id",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "payment_mint",
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "yield_vault",
+          "writable": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "owner_payment_account",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "owner"
+              },
+              {
+                "kind": "account",
+                "path": "payment_token_program"
+              },
+              {
+                "kind": "account",
+                "path": "payment_mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "payment_token_program"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "close_phase",
+      "discriminator": [
+        43,
+        184,
+        248,
+        51,
+        38,
+        186,
+        72,
+        53
+      ],
+      "accounts": [
+        {
+          "name": "operator",
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.pool_id",
+                "account": "Pool"
+              }
+            ]
+          },
+          "relations": [
+            "phase"
+          ]
+        },
+        {
+          "name": "phase",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  104,
+                  97,
+                  115,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "phase.index",
+                "account": "SalePhase"
+              }
+            ]
+          }
+        },
+        {
+          "name": "admin",
+          "docs": [
+            "Required by `update_phase` once the pool is out of Draft; not read by `close_phase`."
+          ],
+          "signer": true,
+          "optional": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "close_pool",
+      "docs": [
+        "Admin: close a Closed pool nobody holds and return its rent. Pass every",
+        "sale phase as a remaining account."
+      ],
+      "discriminator": [
+        140,
+        189,
+        209,
+        23,
+        239,
+        62,
+        239,
+        11
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.pool_id",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "issuer_position",
+          "docs": [
+            "Holds unsold inventory; records who paid for the pool."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.issuer",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "rent_receiver",
+          "writable": true
+        },
+        {
+          "name": "unit_mint",
+          "writable": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "unit_vault",
+          "writable": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "payment_mint",
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "bid_vault",
+          "writable": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "yield_vault",
+          "writable": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "sale_vault",
+          "writable": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "fee_account",
+          "docs": [
+            "Receives any tokens left in the vaults beyond what is owed."
+          ],
+          "writable": true
+        },
+        {
+          "name": "unit_token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "payment_token_program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "close_position",
+      "docs": [
+        "Close an empty position; rent returns to whoever paid it."
+      ],
+      "discriminator": [
+        123,
+        134,
+        81,
+        0,
+        49,
+        68,
+        98,
+        98
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true
+        },
+        {
+          "name": "pool",
+          "docs": [
+            "which case there is nothing left to settle. Bound by the Position's seeds."
+          ]
+        },
+        {
+          "name": "position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "rent_payer",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "create_phase",
+      "discriminator": [
+        104,
+        207,
+        239,
+        15,
+        36,
+        88,
+        8,
+        15
+      ],
+      "accounts": [
+        {
+          "name": "operator",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.pool_id",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "phase",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  104,
+                  97,
+                  115,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.phase_count",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "admin",
+          "docs": [
+            "Required once the pool is out of Draft (`require_admin_after_draft`)."
+          ],
+          "signer": true,
+          "optional": true
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": {
+              "name": "PhaseArgs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "create_pool",
+      "discriminator": [
+        233,
+        146,
+        209,
+        142,
+        207,
+        104,
+        64,
+        188
+      ],
+      "accounts": [
+        {
+          "name": "operator",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "config.pool_count",
+                "account": "Config"
+              }
+            ]
+          }
+        },
+        {
+          "name": "unit_mint",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  105,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "unit_metadata",
+          "docs": [
+            "against the Metaplex derivation, created by the Metaplex program."
+          ],
+          "writable": true
+        },
+        {
+          "name": "unit_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  110,
+                  105,
+                  116,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "payment_mint"
+        },
+        {
+          "name": "payment_mint_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  121,
+                  109,
+                  101,
+                  110,
+                  116,
+                  95,
+                  109,
+                  105,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "payment_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "bid_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  105,
+                  100,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "yield_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  121,
+                  105,
+                  101,
+                  108,
+                  100,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "sale_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  97,
+                  108,
+                  101,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "issuer_position",
+          "docs": [
+            "Holds the unsold inventory, so every unit always has an owner."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "arg",
+                "path": "args.issuer"
+              }
+            ]
+          }
+        },
+        {
+          "name": "unit_token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "payment_token_program"
+        },
+        {
+          "name": "token_metadata_program",
+          "address": "metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "sysvar_instructions",
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": {
+              "name": "CreatePoolArgs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "deposit_yield",
+      "discriminator": [
+        204,
+        126,
+        164,
+        36,
+        57,
+        174,
+        68,
+        139
+      ],
+      "accounts": [
+        {
+          "name": "distributor",
+          "signer": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.pool_id",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "payment_mint",
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "distributor_payment_account",
+          "writable": true
+        },
+        {
+          "name": "yield_vault",
+          "writable": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "fee_account",
+          "docs": [
+            "Receives the processing fee. Any payment-mint account owned by the",
+            "configured fee recipient."
+          ],
+          "writable": true
+        },
+        {
+          "name": "payment_token_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "extend_fill_deadline",
+      "docs": [
+        "Admin: more time to sell out, only before the deadline passes."
+      ],
+      "discriminator": [
+        53,
+        200,
+        189,
+        179,
+        56,
+        101,
+        45,
+        224
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.pool_id",
+                "account": "Pool"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "new_deadline",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "fill_bid",
+      "docs": [
+        "Sell into a buy order."
+      ],
+      "discriminator": [
+        246,
+        88,
+        106,
+        75,
+        0,
+        9,
+        167,
+        159
+      ],
+      "accounts": [
+        {
+          "name": "taker",
+          "docs": [
+            "The seller."
+          ],
+          "signer": true
+        },
+        {
+          "name": "payer",
+          "docs": [
+            "Pays account rent and may be the transaction's fee payer. It can be",
+            "the user or a sponsor such as DualMint; it gets no rights over the",
+            "user's units or money. DESIGN 6.8."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.pool_id",
+                "account": "Pool"
+              }
+            ]
+          },
+          "relations": [
+            "order"
+          ]
+        },
+        {
+          "name": "order",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  114,
+                  100,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "order.maker",
+                "account": "Order"
+              },
+              {
+                "kind": "account",
+                "path": "order.order_id",
+                "account": "Order"
+              }
+            ]
+          }
+        },
+        {
+          "name": "maker",
+          "relations": [
+            "order"
+          ]
+        },
+        {
+          "name": "rent_payer",
+          "docs": [
+            "receives that rent back when the order closes."
+          ],
+          "writable": true
+        },
+        {
+          "name": "maker_position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "maker"
+              }
+            ]
+          }
+        },
+        {
+          "name": "taker_position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "taker"
+              }
+            ]
+          }
+        },
+        {
+          "name": "kyc_record",
+          "docs": [
+            "The bidder's KYC record. Required when the pool has KYC switched on:",
+            "the bidder is the one receiving units."
+          ],
+          "optional": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  107,
+                  121,
+                  99
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "maker"
+              }
+            ]
+          }
+        },
+        {
+          "name": "unit_mint",
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "taker_unit_account",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "taker"
+              },
+              {
+                "kind": "account",
+                "path": "unit_token_program"
+              },
+              {
+                "kind": "account",
+                "path": "unit_mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "maker_unit_account",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "maker"
+              },
+              {
+                "kind": "account",
+                "path": "unit_token_program"
+              },
+              {
+                "kind": "account",
+                "path": "unit_mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "payment_mint",
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "bid_vault",
+          "writable": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "taker_payment_account",
+          "docs": [
+            "The seller is paid into their own associated token account."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "taker"
+              },
+              {
+                "kind": "account",
+                "path": "payment_token_program"
+              },
+              {
+                "kind": "account",
+                "path": "payment_mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "fee_recipient",
+          "docs": [
+            "seller, the seller's payment account and the fee account are the same",
+            "account and Anchor refuses the duplicate before this handler runs",
+            "(audit 2026-11, P-L5; `place_listing` refuses such listings up front)."
+          ]
+        },
+        {
+          "name": "fee_account",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "fee_recipient"
+              },
+              {
+                "kind": "account",
+                "path": "payment_token_program"
+              },
+              {
+                "kind": "account",
+                "path": "payment_mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "unit_token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "payment_token_program"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "units",
+          "type": "u64"
+        },
+        {
+          "name": "expected_price",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "fill_listing",
+      "docs": [
+        "Buy from a sell order."
+      ],
+      "discriminator": [
+        207,
+        127,
+        12,
+        109,
+        233,
+        168,
+        239,
+        173
+      ],
+      "accounts": [
+        {
+          "name": "taker",
+          "docs": [
+            "The buyer."
+          ],
+          "signer": true
+        },
+        {
+          "name": "payer",
+          "docs": [
+            "Pays account rent and may be the transaction's fee payer. It can be",
+            "the user or a sponsor such as DualMint; it gets no rights over the",
+            "user's units or money. DESIGN 6.8."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.pool_id",
+                "account": "Pool"
+              }
+            ]
+          },
+          "relations": [
+            "order"
+          ]
+        },
+        {
+          "name": "order",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  114,
+                  100,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "order.maker",
+                "account": "Order"
+              },
+              {
+                "kind": "account",
+                "path": "order.order_id",
+                "account": "Order"
+              }
+            ]
+          }
+        },
+        {
+          "name": "maker",
+          "relations": [
+            "order"
+          ]
+        },
+        {
+          "name": "rent_payer",
+          "docs": [
+            "receives that rent back when the order closes."
+          ],
+          "writable": true
+        },
+        {
+          "name": "maker_position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "maker"
+              }
+            ]
+          }
+        },
+        {
+          "name": "taker_position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "taker"
+              }
+            ]
+          }
+        },
+        {
+          "name": "kyc_record",
+          "docs": [
+            "The buyer's KYC record. Required when the pool has KYC switched on."
+          ],
+          "optional": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  107,
+                  121,
+                  99
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "taker"
+              }
+            ]
+          }
+        },
+        {
+          "name": "unit_mint",
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "unit_vault",
+          "docs": [
+            "`utils::token`."
+          ],
+          "writable": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "taker_unit_account",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "taker"
+              },
+              {
+                "kind": "account",
+                "path": "unit_token_program"
+              },
+              {
+                "kind": "account",
+                "path": "unit_mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "payment_mint",
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "taker_payment_account",
+          "writable": true
+        },
+        {
+          "name": "maker_payment_account",
+          "docs": [
+            "The seller is paid into their own associated token account."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "maker"
+              },
+              {
+                "kind": "account",
+                "path": "payment_token_program"
+              },
+              {
+                "kind": "account",
+                "path": "payment_mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "fee_recipient",
+          "docs": [
+            "seller, the seller's payment account and the fee account are the same",
+            "account and Anchor refuses the duplicate before this handler runs",
+            "(audit 2026-11, P-L5; `place_listing` refuses such listings up front)."
+          ]
+        },
+        {
+          "name": "fee_account",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "fee_recipient"
+              },
+              {
+                "kind": "account",
+                "path": "payment_token_program"
+              },
+              {
+                "kind": "account",
+                "path": "payment_mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "unit_token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "payment_token_program"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "units",
+          "type": "u64"
+        },
+        {
+          "name": "expected_price",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "initialize_config",
+      "discriminator": [
+        208,
+        127,
+        21,
+        1,
+        194,
+        190,
+        196,
+        70
+      ],
+      "accounts": [
+        {
+          "name": "upgrade_authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "program",
+          "address": "2JFCqpNb6Ng2Uj2gHQmdHyajSAJd5zRTRkHrgcc6b4C2"
+        },
+        {
+          "name": "program_data"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "InitializeConfigParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "issue_provenance",
+      "docs": [
+        "Operator attaches the first certificate. Required before a pool can",
+        "be made Active."
+      ],
+      "discriminator": [
+        113,
+        177,
+        121,
+        20,
+        112,
+        104,
+        210,
+        107
+      ],
+      "accounts": [
+        {
+          "name": "operator",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.pool_id",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "provenance_record",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  118,
+                  101,
+                  110,
+                  97,
+                  110,
+                  99,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  1,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": {
+              "name": "ProvenanceArgs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "open_position",
+      "discriminator": [
+        135,
+        128,
+        47,
+        77,
+        15,
+        152,
+        240,
+        49
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true
+        },
+        {
+          "name": "payer",
+          "docs": [
+            "Pays the Position's rent. The owner or a sponsor. DESIGN 6.8."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "pool",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.pool_id",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner_allowlist",
+          "docs": [
+            "Needed only when the owner is a program-derived address."
+          ],
+          "optional": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  119,
+                  110,
+                  101,
+                  114,
+                  95,
+                  97,
+                  108,
+                  108,
+                  111,
+                  119
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "place_bid",
+      "docs": [
+        "Offer to buy units; payment is escrowed."
+      ],
+      "discriminator": [
+        238,
+        77,
+        148,
+        91,
+        200,
+        151,
+        92,
+        146
+      ],
+      "accounts": [
+        {
+          "name": "bidder",
+          "signer": true
+        },
+        {
+          "name": "payer",
+          "docs": [
+            "Pays account rent and may be the transaction's fee payer. It can be",
+            "the user or a sponsor such as DualMint; it gets no rights over the",
+            "user's units or money. DESIGN 6.8."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.pool_id",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "payment_mint_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  121,
+                  109,
+                  101,
+                  110,
+                  116,
+                  95,
+                  109,
+                  105,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.payment_mint",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "bidder_position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "bidder"
+              }
+            ]
+          }
+        },
+        {
+          "name": "kyc_record",
+          "docs": [
+            "Required when the pool has KYC switched on."
+          ],
+          "optional": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  107,
+                  121,
+                  99
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "bidder"
+              }
+            ]
+          }
+        },
+        {
+          "name": "order",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  114,
+                  100,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "bidder"
+              },
+              {
+                "kind": "account",
+                "path": "bidder_position.next_order_id",
+                "account": "Position"
+              }
+            ]
+          }
+        },
+        {
+          "name": "payment_mint",
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "bidder_payment_account",
+          "writable": true
+        },
+        {
+          "name": "bid_vault",
+          "writable": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "payment_token_program"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "units",
+          "type": "u64"
+        },
+        {
+          "name": "price",
+          "type": "u64"
+        },
+        {
+          "name": "expires_at",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "place_listing",
+      "docs": [
+        "Offer units for sale."
+      ],
+      "discriminator": [
+        230,
+        227,
+        240,
+        253,
+        165,
+        36,
+        174,
+        116
+      ],
+      "accounts": [
+        {
+          "name": "seller",
+          "signer": true
+        },
+        {
+          "name": "payer",
+          "docs": [
+            "Pays account rent and may be the transaction's fee payer. It can be",
+            "the user or a sponsor such as DualMint; it gets no rights over the",
+            "user's units or money. DESIGN 6.8."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.pool_id",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "payment_mint_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  121,
+                  109,
+                  101,
+                  110,
+                  116,
+                  95,
+                  109,
+                  105,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.payment_mint",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "seller_position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "seller"
+              }
+            ]
+          }
+        },
+        {
+          "name": "order",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  114,
+                  100,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "seller"
+              },
+              {
+                "kind": "account",
+                "path": "seller_position.next_order_id",
+                "account": "Position"
+              }
+            ]
+          }
+        },
+        {
+          "name": "unit_mint",
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "unit_vault",
+          "docs": [
+            "`utils::token`."
+          ],
+          "writable": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "seller_unit_account",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "seller"
+              },
+              {
+                "kind": "account",
+                "path": "unit_token_program"
+              },
+              {
+                "kind": "account",
+                "path": "unit_mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "unit_token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "units",
+          "type": "u64"
+        },
+        {
+          "name": "price",
+          "type": "u64"
+        },
+        {
+          "name": "expires_at",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "refund",
+      "docs": [
+        "Returns a buyer's units and money after the pool missed its fill deadline."
+      ],
+      "discriminator": [
+        2,
+        96,
+        183,
+        251,
+        63,
+        208,
+        46,
+        46
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true
+        },
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "docs": [
+            "Read for the time PRIMARY has spent paused, which does not count",
+            "against the deadline. DESIGN 6.3a."
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.pool_id",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "issuer_position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.issuer",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "unit_mint",
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "unit_vault",
+          "docs": [
+            "`utils::token`."
+          ],
+          "writable": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "owner_unit_account",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "owner"
+              },
+              {
+                "kind": "account",
+                "path": "unit_token_program"
+              },
+              {
+                "kind": "account",
+                "path": "unit_mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "payment_mint",
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "sale_vault",
+          "writable": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "owner_payment_account",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "owner"
+              },
+              {
+                "kind": "account",
+                "path": "payment_token_program"
+              },
+              {
+                "kind": "account",
+                "path": "payment_mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "unit_token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "payment_token_program"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "release_proceeds",
+      "docs": [
+        "Pays escrowed sale proceeds out once the pool is funded. Anyone may call."
+      ],
+      "discriminator": [
+        195,
+        182,
+        102,
+        33,
+        7,
+        85,
+        239,
+        238
+      ],
+      "accounts": [
+        {
+          "name": "caller",
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.pool_id",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "payment_mint",
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "sale_vault",
+          "writable": true,
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "fee_account",
+          "writable": true
+        },
+        {
+          "name": "proceeds_account",
+          "writable": true
+        },
+        {
+          "name": "payment_token_program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "revoke_kyc",
+      "discriminator": [
+        170,
+        100,
+        20,
+        190,
+        192,
+        242,
+        236,
+        232
+      ],
+      "accounts": [
+        {
+          "name": "kyc_authority",
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "kyc_record",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  107,
+                  121,
+                  99
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "kyc_record.wallet",
+                "account": "KycRecord"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "revoke_offcurve_owner",
+      "discriminator": [
+        128,
+        160,
+        78,
+        119,
+        147,
+        186,
+        33,
+        154
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner_allowlist",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  119,
+                  110,
+                  101,
+                  114,
+                  95,
+                  97,
+                  108,
+                  108,
+                  111,
+                  119
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner_allowlist.owner",
+                "account": "OwnerAllowlist"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "set_kyc",
+      "discriminator": [
+        143,
+        253,
+        67,
+        18,
+        64,
+        198,
+        83,
+        190
+      ],
+      "accounts": [
+        {
+          "name": "kyc_authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "kyc_record",
+          "docs": [
+            "Created on first approval, updated afterwards. Only the KYC authority",
+            "can reach this, so re-initialization is not a risk."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  107,
+                  121,
+                  99
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "wallet"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "wallet",
+          "type": "pubkey"
+        },
+        {
+          "name": "expires_at",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "set_paused",
+      "discriminator": [
+        91,
+        60,
+        125,
+        192,
+        176,
+        225,
+        166,
+        218
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "set_flags",
+          "type": "u32"
+        },
+        {
+          "name": "clear_flags",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "set_pool_roles",
+      "discriminator": [
+        220,
+        48,
+        77,
+        175,
+        190,
+        103,
+        25,
+        18
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.pool_id",
+                "account": "Pool"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "SetPoolRolesParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "set_pool_state",
+      "discriminator": [
+        20,
+        104,
+        205,
+        0,
+        74,
+        96,
+        94,
+        19
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.pool_id",
+                "account": "Pool"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "new_state",
+          "type": {
+            "defined": {
+              "name": "PoolState"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "set_roles",
+      "discriminator": [
+        119,
+        86,
+        129,
+        161,
+        55,
+        23,
+        250,
+        12
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "SetRolesParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "transfer_admin",
+      "discriminator": [
+        42,
+        242,
+        66,
+        106,
+        228,
+        10,
+        111,
+        156
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "new_admin",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "update_config",
+      "discriminator": [
+        29,
+        158,
+        252,
+        191,
+        10,
+        83,
+        219,
+        99
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "UpdateConfigParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "update_payment_mint",
+      "discriminator": [
+        103,
+        200,
+        100,
+        90,
+        226,
+        110,
+        233,
+        32
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "payment_mint",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  121,
+                  109,
+                  101,
+                  110,
+                  116,
+                  95,
+                  109,
+                  105,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "payment_mint.mint",
+                "account": "PaymentMint"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "enabled",
+          "type": "bool"
+        },
+        {
+          "name": "min_order_notional",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "update_phase",
+      "discriminator": [
+        192,
+        90,
+        97,
+        235,
+        207,
+        129,
+        59,
+        5
+      ],
+      "accounts": [
+        {
+          "name": "operator",
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.pool_id",
+                "account": "Pool"
+              }
+            ]
+          },
+          "relations": [
+            "phase"
+          ]
+        },
+        {
+          "name": "phase",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  104,
+                  97,
+                  115,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "phase.index",
+                "account": "SalePhase"
+              }
+            ]
+          }
+        },
+        {
+          "name": "admin",
+          "docs": [
+            "Required by `update_phase` once the pool is out of Draft; not read by `close_phase`."
+          ],
+          "signer": true,
+          "optional": true
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": {
+              "name": "PhaseArgs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "update_pool_metadata",
+      "discriminator": [
+        27,
+        216,
+        247,
+        18,
+        27,
+        205,
+        99,
+        185
+      ],
+      "accounts": [
+        {
+          "name": "operator",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.pool_id",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "unit_mint",
+          "relations": [
+            "pool"
+          ]
+        },
+        {
+          "name": "unit_metadata",
+          "writable": true
+        },
+        {
+          "name": "unit_token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "token_metadata_program",
+          "address": "metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "sysvar_instructions",
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": {
+              "name": "UpdatePoolMetadataArgs"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Config",
+      "discriminator": [
+        155,
+        12,
+        170,
+        224,
+        30,
+        250,
+        204,
+        130
+      ]
+    },
+    {
+      "name": "KycRecord",
+      "discriminator": [
+        60,
+        42,
+        41,
+        19,
+        198,
+        74,
+        18,
+        101
+      ]
+    },
+    {
+      "name": "Order",
+      "discriminator": [
+        134,
+        173,
+        223,
+        185,
+        77,
+        86,
+        28,
+        51
+      ]
+    },
+    {
+      "name": "OwnerAllowlist",
+      "discriminator": [
+        179,
+        74,
+        39,
+        158,
+        3,
+        125,
+        95,
+        184
+      ]
+    },
+    {
+      "name": "PaymentMint",
+      "discriminator": [
+        234,
+        73,
+        102,
+        104,
+        105,
+        211,
+        251,
+        238
+      ]
+    },
+    {
+      "name": "PhaseReceipt",
+      "discriminator": [
+        120,
+        134,
+        246,
+        166,
+        145,
+        148,
+        223,
+        205
+      ]
+    },
+    {
+      "name": "Pool",
+      "discriminator": [
+        241,
+        154,
+        109,
+        4,
+        17,
+        177,
+        109,
+        188
+      ]
+    },
+    {
+      "name": "Position",
+      "discriminator": [
+        170,
+        188,
+        143,
+        228,
+        122,
+        64,
+        247,
+        208
+      ]
+    },
+    {
+      "name": "ProvenanceRecord",
+      "discriminator": [
+        122,
+        140,
+        17,
+        228,
+        106,
+        92,
+        71,
+        82
+      ]
+    },
+    {
+      "name": "SalePhase",
+      "discriminator": [
+        196,
+        44,
+        37,
+        123,
+        255,
+        181,
+        199,
+        230
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "AdminTransferStarted",
+      "discriminator": [
+        31,
+        82,
+        117,
+        177,
+        147,
+        168,
+        210,
+        177
+      ]
+    },
+    {
+      "name": "AdminTransferred",
+      "discriminator": [
+        255,
+        147,
+        182,
+        5,
+        199,
+        217,
+        38,
+        179
+      ]
+    },
+    {
+      "name": "ConfigInitialized",
+      "discriminator": [
+        181,
+        49,
+        200,
+        156,
+        19,
+        167,
+        178,
+        91
+      ]
+    },
+    {
+      "name": "ConfigUpdated",
+      "discriminator": [
+        40,
+        241,
+        230,
+        122,
+        11,
+        19,
+        198,
+        194
+      ]
+    },
+    {
+      "name": "FillDeadlineExtended",
+      "discriminator": [
+        73,
+        169,
+        22,
+        159,
+        216,
+        0,
+        8,
+        167
+      ]
+    },
+    {
+      "name": "KycSet",
+      "discriminator": [
+        18,
+        13,
+        141,
+        164,
+        48,
+        16,
+        164,
+        93
+      ]
+    },
+    {
+      "name": "OffcurveOwnerSet",
+      "discriminator": [
+        142,
+        200,
+        143,
+        29,
+        51,
+        47,
+        124,
+        24
+      ]
+    },
+    {
+      "name": "OrderCancelled",
+      "discriminator": [
+        108,
+        56,
+        128,
+        68,
+        168,
+        113,
+        168,
+        239
+      ]
+    },
+    {
+      "name": "OrderFilled",
+      "discriminator": [
+        120,
+        124,
+        109,
+        66,
+        249,
+        116,
+        174,
+        30
+      ]
+    },
+    {
+      "name": "OrderPlaced",
+      "discriminator": [
+        96,
+        130,
+        204,
+        234,
+        169,
+        219,
+        216,
+        227
+      ]
+    },
+    {
+      "name": "PausedChanged",
+      "discriminator": [
+        12,
+        10,
+        153,
+        247,
+        60,
+        115,
+        137,
+        69
+      ]
+    },
+    {
+      "name": "PaymentMintSet",
+      "discriminator": [
+        114,
+        210,
+        157,
+        18,
+        176,
+        11,
+        247,
+        186
+      ]
+    },
+    {
+      "name": "PhaseClosed",
+      "discriminator": [
+        6,
+        49,
+        170,
+        132,
+        161,
+        160,
+        115,
+        223
+      ]
+    },
+    {
+      "name": "PhaseSet",
+      "discriminator": [
+        56,
+        71,
+        142,
+        0,
+        204,
+        126,
+        132,
+        144
+      ]
+    },
+    {
+      "name": "PoolClosedForGood",
+      "discriminator": [
+        55,
+        29,
+        165,
+        55,
+        202,
+        11,
+        216,
+        229
+      ]
+    },
+    {
+      "name": "PoolCreated",
+      "discriminator": [
+        202,
+        44,
+        41,
+        88,
+        104,
+        220,
+        157,
+        82
+      ]
+    },
+    {
+      "name": "PoolMetadataUpdated",
+      "discriminator": [
+        120,
+        254,
+        211,
+        204,
+        245,
+        205,
+        118,
+        203
+      ]
+    },
+    {
+      "name": "PoolRolesUpdated",
+      "discriminator": [
+        160,
+        19,
+        46,
+        191,
+        20,
+        196,
+        90,
+        160
+      ]
+    },
+    {
+      "name": "PoolStateChanged",
+      "discriminator": [
+        96,
+        18,
+        77,
+        187,
+        117,
+        8,
+        109,
+        251
+      ]
+    },
+    {
+      "name": "PositionClosed",
+      "discriminator": [
+        157,
+        163,
+        227,
+        228,
+        13,
+        97,
+        138,
+        121
+      ]
+    },
+    {
+      "name": "PositionOpened",
+      "discriminator": [
+        237,
+        175,
+        243,
+        230,
+        147,
+        117,
+        101,
+        121
+      ]
+    },
+    {
+      "name": "PrimaryPurchase",
+      "discriminator": [
+        36,
+        234,
+        189,
+        40,
+        174,
+        65,
+        79,
+        1
+      ]
+    },
+    {
+      "name": "ProceedsRecipientAccepted",
+      "discriminator": [
+        182,
+        250,
+        191,
+        20,
+        171,
+        138,
+        190,
+        242
+      ]
+    },
+    {
+      "name": "ProceedsReleased",
+      "discriminator": [
+        107,
+        103,
+        208,
+        113,
+        148,
+        73,
+        57,
+        19
+      ]
+    },
+    {
+      "name": "ProvenanceAmended",
+      "discriminator": [
+        50,
+        143,
+        167,
+        24,
+        166,
+        167,
+        202,
+        77
+      ]
+    },
+    {
+      "name": "RolesUpdated",
+      "discriminator": [
+        81,
+        37,
+        176,
+        32,
+        30,
+        204,
+        251,
+        246
+      ]
+    },
+    {
+      "name": "SaleRefunded",
+      "discriminator": [
+        56,
+        217,
+        215,
+        5,
+        75,
+        167,
+        190,
+        240
+      ]
+    },
+    {
+      "name": "YieldClaimed",
+      "discriminator": [
+        177,
+        201,
+        94,
+        68,
+        19,
+        200,
+        227,
+        27
+      ]
+    },
+    {
+      "name": "YieldDeposited",
+      "discriminator": [
+        240,
+        44,
+        237,
+        73,
+        80,
+        47,
+        196,
+        86
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Unauthorized",
+      "msg": "Signer is not authorized for this action"
+    },
+    {
+      "code": 6001,
+      "name": "NotUpgradeAuthority",
+      "msg": "Signer is not the program upgrade authority"
+    },
+    {
+      "code": 6002,
+      "name": "Paused",
+      "msg": "This action is paused"
+    },
+    {
+      "code": 6003,
+      "name": "FeeTooHigh",
+      "msg": "Fee exceeds the maximum fee"
+    },
+    {
+      "code": 6004,
+      "name": "InvalidMaxFee",
+      "msg": "Maximum fee can only be lowered and cannot exceed 100%"
+    },
+    {
+      "code": 6005,
+      "name": "InvalidPauseFlags",
+      "msg": "Unknown pause flag"
+    },
+    {
+      "code": 6006,
+      "name": "InvalidLimits",
+      "msg": "Order limits must be greater than zero"
+    },
+    {
+      "code": 6007,
+      "name": "NoPendingAdmin",
+      "msg": "No admin transfer is pending for this signer"
+    },
+    {
+      "code": 6008,
+      "name": "InvalidTokenProgram",
+      "msg": "Account is owned by an unsupported token program"
+    },
+    {
+      "code": 6009,
+      "name": "UnsupportedMintExtension",
+      "msg": "Payment mint has an extension that is not supported"
+    },
+    {
+      "code": 6010,
+      "name": "PaymentMintNotAllowed",
+      "msg": "Payment mint is not enabled"
+    },
+    {
+      "code": 6011,
+      "name": "MathOverflow",
+      "msg": "Arithmetic overflow"
+    },
+    {
+      "code": 6012,
+      "name": "ZeroAmount",
+      "msg": "Amount must be greater than zero"
+    },
+    {
+      "code": 6013,
+      "name": "PoolIdMismatch",
+      "msg": "Pool id does not match the next pool id"
+    },
+    {
+      "code": 6014,
+      "name": "InvalidStringLength",
+      "msg": "A string argument is empty or too long"
+    },
+    {
+      "code": 6015,
+      "name": "InvalidProvenanceHash",
+      "msg": "Certificate hash must not be all zeros"
+    },
+    {
+      "code": 6016,
+      "name": "ProvenanceAlreadyIssued",
+      "msg": "The first certificate has already been issued; use amend_provenance"
+    },
+    {
+      "code": 6017,
+      "name": "ProvenanceMissing",
+      "msg": "The pool has no Proof of Authenticity certificate yet"
+    },
+    {
+      "code": 6018,
+      "name": "NothingToUpdate",
+      "msg": "Nothing to update"
+    },
+    {
+      "code": 6019,
+      "name": "InvalidPoolState",
+      "msg": "Pool state can only move forward"
+    },
+    {
+      "code": 6020,
+      "name": "PoolNotActive",
+      "msg": "Pool is not active"
+    },
+    {
+      "code": 6021,
+      "name": "AccountMismatch",
+      "msg": "Account does not match the address stored on the pool"
+    },
+    {
+      "code": 6022,
+      "name": "InvariantViolation",
+      "msg": "A program invariant does not hold"
+    },
+    {
+      "code": 6023,
+      "name": "AccountNotFrozen",
+      "msg": "A unit token account is not frozen at rest"
+    },
+    {
+      "code": 6024,
+      "name": "InvalidPhase",
+      "msg": "Sale phase times, price or caps are invalid"
+    },
+    {
+      "code": 6025,
+      "name": "PhaseNotActive",
+      "msg": "Sale phase is not open"
+    },
+    {
+      "code": 6026,
+      "name": "PhaseStarted",
+      "msg": "Sale phase has started and can no longer be edited"
+    },
+    {
+      "code": 6027,
+      "name": "PhaseAllocationExceeded",
+      "msg": "Sale phases would allocate more units than the pool has"
+    },
+    {
+      "code": 6028,
+      "name": "PhaseCapExceeded",
+      "msg": "Purchase exceeds the units left in this phase"
+    },
+    {
+      "code": 6029,
+      "name": "WalletCapExceeded",
+      "msg": "Purchase exceeds this wallet's cap for the phase"
+    },
+    {
+      "code": 6030,
+      "name": "NotAllowlisted",
+      "msg": "Wallet is not on the allowlist for this phase"
+    },
+    {
+      "code": 6031,
+      "name": "PriceTooHigh",
+      "msg": "Phase price is above the buyer's maximum price"
+    },
+    {
+      "code": 6032,
+      "name": "KycRequired",
+      "msg": "This pool requires an approved KYC record"
+    },
+    {
+      "code": 6033,
+      "name": "KycExpired",
+      "msg": "KYC record has expired"
+    },
+    {
+      "code": 6034,
+      "name": "OwnerOffCurve",
+      "msg": "Position owner must be a wallet key or an allow-listed address"
+    },
+    {
+      "code": 6035,
+      "name": "CpiNotAllowed",
+      "msg": "This instruction cannot be called by another program"
+    },
+    {
+      "code": 6036,
+      "name": "PoolNotAcceptingYield",
+      "msg": "Yield can be deposited only while the pool is Active or Matured"
+    },
+    {
+      "code": 6037,
+      "name": "InvalidPrice",
+      "msg": "Order price must be greater than zero"
+    },
+    {
+      "code": 6038,
+      "name": "BelowMinNotional",
+      "msg": "Order value is below the minimum for this payment mint"
+    },
+    {
+      "code": 6039,
+      "name": "InvalidExpiry",
+      "msg": "Order expiry must be in the future and within the maximum duration"
+    },
+    {
+      "code": 6040,
+      "name": "TooManyOpenOrders",
+      "msg": "This position has too many open orders"
+    },
+    {
+      "code": 6041,
+      "name": "InsufficientUnits",
+      "msg": "Not enough units in the wallet"
+    },
+    {
+      "code": 6042,
+      "name": "WrongOrderSide",
+      "msg": "Order is on the other side of the book"
+    },
+    {
+      "code": 6043,
+      "name": "FillExceedsOrder",
+      "msg": "Fill is larger than what is left on the order"
+    },
+    {
+      "code": 6044,
+      "name": "PriceMismatch",
+      "msg": "Order price is not the price the taker expected"
+    },
+    {
+      "code": 6045,
+      "name": "OrderExpired",
+      "msg": "Order has expired"
+    },
+    {
+      "code": 6046,
+      "name": "OrderNotExpired",
+      "msg": "Only the maker can cancel an order before it expires"
+    },
+    {
+      "code": 6047,
+      "name": "SelfTrade",
+      "msg": "Maker and taker are the same"
+    },
+    {
+      "code": 6048,
+      "name": "PositionNotEmpty",
+      "msg": "Position still holds units, open orders or unclaimed yield"
+    },
+    {
+      "code": 6049,
+      "name": "PoolNotSoldOut",
+      "msg": "Yield can be deposited only once every unit in the pool has been sold"
+    },
+    {
+      "code": 6050,
+      "name": "PoolNotFunded",
+      "msg": "Trading opens once every unit in the pool has been sold"
+    },
+    {
+      "code": 6051,
+      "name": "FillDeadlinePassed",
+      "msg": "The pool's fill deadline has passed"
+    },
+    {
+      "code": 6052,
+      "name": "PoolNotFailed",
+      "msg": "Refunds are available only after a pool misses its fill deadline"
+    },
+    {
+      "code": 6053,
+      "name": "InvalidFillDeadline",
+      "msg": "The fill deadline must be in the future, and can only be moved later before it passes"
+    },
+    {
+      "code": 6054,
+      "name": "PoolFeeAboveCap",
+      "msg": "Fee is above the configured ceiling"
+    },
+    {
+      "code": 6055,
+      "name": "ProceedsAlreadyReleased",
+      "msg": "Sale proceeds have already been released"
+    },
+    {
+      "code": 6056,
+      "name": "NothingToRefund",
+      "msg": "Nothing to refund"
+    },
+    {
+      "code": 6057,
+      "name": "SaleInProgress",
+      "msg": "Not allowed while buyers' payments are held in escrow"
+    },
+    {
+      "code": 6058,
+      "name": "PoolNotEmpty",
+      "msg": "Units are still held, orders are open, or money is still owed in this pool"
+    },
+    {
+      "code": 6059,
+      "name": "ZeroAddress",
+      "msg": "A role cannot be the empty address"
+    },
+    {
+      "code": 6060,
+      "name": "RoleConflict",
+      "msg": "The distributor and the proceeds recipient must not be the fee recipient"
+    },
+    {
+      "code": 6061,
+      "name": "FeeRecipientCannotSell",
+      "msg": "The fee recipient cannot sell units"
+    },
+    {
+      "code": 6062,
+      "name": "ProceedsRecipientNotAccepted",
+      "msg": "The proceeds recipient has not accepted the role yet"
+    },
+    {
+      "code": 6063,
+      "name": "FillWindowTooLong",
+      "msg": "Fill window is longer than the program allows"
+    },
+    {
+      "code": 6064,
+      "name": "PhaseNeedsAdmin",
+      "msg": "Once a pool is out of Draft, sale phases are created and changed with the admin's signature too"
+    }
+  ],
+  "types": [
+    {
+      "name": "AdminTransferStarted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "pending_admin",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AdminTransferred",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "old_admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "new_admin",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "BuyPrimaryArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "units",
+            "type": "u64"
+          },
+          {
+            "name": "max_price",
+            "docs": [
+              "The buyer's price limit per unit. Protects against a phase being",
+              "re-priced between signing and landing."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "allowlist_cap",
+            "docs": [
+              "For an allowlisted phase: the wallet cap in the buyer's merkle leaf.",
+              "Ignored for a public phase."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "proof",
+            "docs": [
+              "For an allowlisted phase: the merkle proof. Empty for a public phase."
+            ],
+            "type": {
+              "vec": {
+                "array": [
+                  "u8",
+                  32
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Config",
+      "docs": [
+        "Global configuration. One per program. Seeds: [\"config\"]. DESIGN 5.1."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "docs": [
+              "Squads multisig in production."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "pending_admin",
+            "docs": [
+              "Set by `transfer_admin`, cleared by `accept_admin`. Default = none."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "operator",
+            "docs": [
+              "Creates pools and sale phases."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "pauser",
+            "docs": [
+              "Can set pause flags. Cannot clear them."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "kyc_authority",
+            "docs": [
+              "Writes and revokes KYC records."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "fee_recipient",
+            "docs": [
+              "Wallet that receives secondary-market fees (to its ATA)."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "fee_bps",
+            "docs": [
+              "Secondary-market fee in basis points."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "max_fee_bps",
+            "docs": [
+              "Ceiling for `fee_bps`. Can only be lowered after init."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "paused_flags",
+            "docs": [
+              "Bitfield of `constants::pause::*`."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "cpi_guard_enabled",
+            "docs": [
+              "When true, user trade instructions must be top-level (no CPI). DESIGN 3.4."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "max_order_duration",
+            "docs": [
+              "Longest allowed order lifetime, in seconds."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "max_open_orders_per_position",
+            "type": "u16"
+          },
+          {
+            "name": "pool_count",
+            "docs": [
+              "Next pool id."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "max_origination_fee_bps",
+            "docs": [
+              "Ceilings for the per-pool origination and processing fees. They bind",
+              "only when a pool is created; a pool's own fees never change."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "max_processing_fee_bps",
+            "type": "u16"
+          },
+          {
+            "name": "max_fill_window",
+            "docs": [
+              "Longest time a pool may stay on sale, in seconds from creation,",
+              "including extensions. Zero until the admin sets it; pools cannot be",
+              "created before then. Bounds how long buyers' money can be held."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "primary_paused_seconds",
+            "docs": [
+              "Seconds PRIMARY has spent paused in pauses that have ended. Pools add",
+              "paused time to their fill deadline, so a pause cannot make a sale fail",
+              "(audit 2026-11, P-L2). DESIGN 6.3a."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "primary_paused_since",
+            "docs": [
+              "When the current PRIMARY pause started. Meaningful only while",
+              "`primary_pause_open`."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "primary_pause_open",
+            "docs": [
+              "A PRIMARY pause is running and is being timed. False for a pause that",
+              "was already set when this field was added (it is never counted)."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "reserved",
+            "type": {
+              "array": [
+                "u8",
+                99
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ConfigInitialized",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "fee_recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "fee_bps",
+            "type": "u16"
+          },
+          {
+            "name": "max_fee_bps",
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ConfigUpdated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "fee_recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "fee_bps",
+            "type": "u16"
+          },
+          {
+            "name": "max_fee_bps",
+            "type": "u16"
+          },
+          {
+            "name": "cpi_guard_enabled",
+            "type": "bool"
+          },
+          {
+            "name": "max_order_duration",
+            "type": "i64"
+          },
+          {
+            "name": "max_open_orders_per_position",
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CreatePoolArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "expected_pool_id",
+            "docs": [
+              "Must equal `config.pool_count`. The certificate is built for a specific",
+              "mint address, which depends on the pool id; this stops the pool landing",
+              "on a different id if another pool is created first. DESIGN 7.4."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "units_total",
+            "docs": [
+              "Number of units. This is the mint's fixed supply."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "symbol",
+            "type": "string"
+          },
+          {
+            "name": "uri",
+            "docs": [
+              "Off-chain metadata JSON: image, attributes, and the provenance section",
+              "linking the certificate. DESIGN 7.2."
+            ],
+            "type": "string"
+          },
+          {
+            "name": "issuer",
+            "type": "pubkey"
+          },
+          {
+            "name": "proceeds_recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "distributor",
+            "type": "pubkey"
+          },
+          {
+            "name": "kyc_required",
+            "type": "bool"
+          },
+          {
+            "name": "fill_deadline",
+            "docs": [
+              "Unix time by which every unit must be sold, or buyers can take their",
+              "money back. DESIGN 6.3a."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "origination_fee_bps",
+            "docs": [
+              "Basis points of sale proceeds, at most `config.max_origination_fee_bps`."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "processing_fee_bps",
+            "docs": [
+              "Basis points of each yield deposit, at most `config.max_processing_fee_bps`."
+            ],
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "FillDeadlineExtended",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "fill_deadline",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InitializeConfigParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "operator",
+            "type": "pubkey"
+          },
+          {
+            "name": "pauser",
+            "type": "pubkey"
+          },
+          {
+            "name": "kyc_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "fee_recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "fee_bps",
+            "type": "u16"
+          },
+          {
+            "name": "max_fee_bps",
+            "type": "u16"
+          },
+          {
+            "name": "cpi_guard_enabled",
+            "type": "bool"
+          },
+          {
+            "name": "max_order_duration",
+            "type": "i64"
+          },
+          {
+            "name": "max_open_orders_per_position",
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "KycRecord",
+      "docs": [
+        "KYC status for one wallet. Seeds: [\"kyc\", wallet]. Written only by",
+        "`Config.kyc_authority`. No personal data is stored on chain. DESIGN 5.8."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "approved",
+            "type": "bool"
+          },
+          {
+            "name": "expires_at",
+            "docs": [
+              "Unix time after which the approval no longer counts."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "KycSet",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "approved",
+            "type": "bool"
+          },
+          {
+            "name": "expires_at",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OffcurveOwnerSet",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "allowed",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Order",
+      "docs": [
+        "One resting order. Seeds: [\"order\", pool, maker, order_id]. DESIGN 5.7.",
+        "",
+        "Field order is fixed so indexers can filter with `memcmp`: `pool` at byte",
+        "offset 8, `side` at 40, `maker` at 41. Do not reorder the first three fields."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "side",
+            "type": {
+              "defined": {
+                "name": "OrderSide"
+              }
+            }
+          },
+          {
+            "name": "maker",
+            "type": "pubkey"
+          },
+          {
+            "name": "order_id",
+            "docs": [
+              "From `Position.next_order_id`. Never reused, so a closed order's address",
+              "cannot come back as a different order."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "price",
+            "docs": [
+              "Payment base units per unit."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "units_initial",
+            "type": "u64"
+          },
+          {
+            "name": "units_remaining",
+            "type": "u64"
+          },
+          {
+            "name": "fee_bps",
+            "docs": [
+              "`Config.fee_bps` when the order was placed. A later fee change does not",
+              "affect a resting order."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "created_at",
+            "type": "i64"
+          },
+          {
+            "name": "expires_at",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "rent_payer",
+            "docs": [
+              "Who paid this account's rent. The rent returns here when the order",
+              "closes, so a sponsor's money cannot be collected by the maker."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "reserved",
+            "docs": [
+              "Spare space for future fields without a migration."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                64
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "OrderCancelled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "order",
+            "type": "pubkey"
+          },
+          {
+            "name": "maker",
+            "type": "pubkey"
+          },
+          {
+            "name": "side",
+            "type": "u8"
+          },
+          {
+            "name": "units_returned",
+            "type": "u64"
+          },
+          {
+            "name": "payment_returned",
+            "type": "u64"
+          },
+          {
+            "name": "cancelled_by",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OrderFilled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "order",
+            "type": "pubkey"
+          },
+          {
+            "name": "maker",
+            "type": "pubkey"
+          },
+          {
+            "name": "taker",
+            "type": "pubkey"
+          },
+          {
+            "name": "side",
+            "type": "u8"
+          },
+          {
+            "name": "price",
+            "type": "u64"
+          },
+          {
+            "name": "units",
+            "type": "u64"
+          },
+          {
+            "name": "units_remaining",
+            "type": "u64"
+          },
+          {
+            "name": "gross",
+            "docs": [
+              "price x units."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "fee",
+            "docs": [
+              "Marketplace fee, taken out of the seller's proceeds."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "closed",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OrderPlaced",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "order",
+            "type": "pubkey"
+          },
+          {
+            "name": "maker",
+            "type": "pubkey"
+          },
+          {
+            "name": "order_id",
+            "type": "u64"
+          },
+          {
+            "name": "side",
+            "docs": [
+              "0 = bid, 1 = ask."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "price",
+            "type": "u64"
+          },
+          {
+            "name": "units",
+            "type": "u64"
+          },
+          {
+            "name": "fee_bps",
+            "type": "u16"
+          },
+          {
+            "name": "expires_at",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OrderSide",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Bid"
+          },
+          {
+            "name": "Ask"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OwnerAllowlist",
+      "docs": [
+        "Presence of this account lets a program-derived address own a Position",
+        "(e.g. a Squads vault). Seeds: [\"owner_allow\", owner]. DESIGN 3.4, 5.9."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PausedChanged",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "by",
+            "type": "pubkey"
+          },
+          {
+            "name": "paused_flags",
+            "type": "u32"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PaymentMint",
+      "docs": [
+        "A mint accepted as payment (e.g. USDC). Seeds: [\"payment_mint\", mint]. DESIGN 5.2."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "enabled",
+            "type": "bool"
+          },
+          {
+            "name": "min_order_notional",
+            "docs": [
+              "Smallest order value accepted, in base units of this mint."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PaymentMintSet",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "enabled",
+            "type": "bool"
+          },
+          {
+            "name": "min_order_notional",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PhaseArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "start_ts",
+            "type": "i64"
+          },
+          {
+            "name": "end_ts",
+            "type": "i64"
+          },
+          {
+            "name": "price",
+            "docs": [
+              "Payment base units per unit."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "phase_cap",
+            "type": "u64"
+          },
+          {
+            "name": "per_wallet_cap",
+            "type": "u64"
+          },
+          {
+            "name": "merkle_root",
+            "docs": [
+              "All zeros for a public phase."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "PhaseClosed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "phase",
+            "type": "pubkey"
+          },
+          {
+            "name": "sold",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PhaseReceipt",
+      "docs": [
+        "Units a wallet has bought in one phase. Seeds: [\"receipt\", phase, buyer]. DESIGN 5.5."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "bought",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PhaseSet",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "phase",
+            "type": "pubkey"
+          },
+          {
+            "name": "index",
+            "type": "u16"
+          },
+          {
+            "name": "start_ts",
+            "type": "i64"
+          },
+          {
+            "name": "end_ts",
+            "type": "i64"
+          },
+          {
+            "name": "price",
+            "type": "u64"
+          },
+          {
+            "name": "phase_cap",
+            "type": "u64"
+          },
+          {
+            "name": "per_wallet_cap",
+            "type": "u64"
+          },
+          {
+            "name": "allowlisted",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Pool",
+      "docs": [
+        "One pool of machines = one unit mint. Seeds: [\"pool\", pool_id]. DESIGN 5.3.",
+        "",
+        "The Pool PDA is the unit mint's freeze authority and metadata update",
+        "authority, and the owner of the three vaults."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool_id",
+            "type": "u64"
+          },
+          {
+            "name": "unit_mint",
+            "docs": [
+              "PDA [\"mint\", pool]. Token-2022, 0 decimals."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "payment_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "unit_vault",
+            "docs": [
+              "Holds unsold inventory and units in open sell orders."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "bid_vault",
+            "docs": [
+              "Holds payment escrowed by open bids."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "yield_vault",
+            "docs": [
+              "Holds deposited yield that has not been claimed."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "issuer",
+            "docs": [
+              "Owner of the inventory Position; earns yield on unsold units."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "proceeds_recipient",
+            "docs": [
+              "Wallet that receives primary-sale proceeds."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "distributor",
+            "docs": [
+              "May call `deposit_yield` for this pool."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "units_total",
+            "type": "u64"
+          },
+          {
+            "name": "units_inventory",
+            "type": "u64"
+          },
+          {
+            "name": "units_listed",
+            "type": "u64"
+          },
+          {
+            "name": "bid_escrow_total",
+            "type": "u64"
+          },
+          {
+            "name": "yield_index",
+            "docs": [
+              "Cumulative yield per unit, scaled by YIELD_SCALE."
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "index_remainder",
+            "docs": [
+              "Carry from the last deposit's division, so no dust is lost."
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "yield_deposited_total",
+            "type": "u64"
+          },
+          {
+            "name": "yield_claimed_total",
+            "type": "u64"
+          },
+          {
+            "name": "state",
+            "type": {
+              "defined": {
+                "name": "PoolState"
+              }
+            }
+          },
+          {
+            "name": "kyc_required",
+            "type": "bool"
+          },
+          {
+            "name": "phase_count",
+            "type": "u16"
+          },
+          {
+            "name": "phase_units_allocated",
+            "docs": [
+              "Units promised to sale phases that are not yet sold or released.",
+              "Keeps the sum of phase caps within the unsold inventory."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "provenance_hash",
+            "docs": [
+              "SHA-256 of the current Proof of Authenticity certificate. DESIGN 7."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "provenance_version",
+            "type": "u32"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "mint_bump",
+            "type": "u8"
+          },
+          {
+            "name": "unit_vault_bump",
+            "type": "u8"
+          },
+          {
+            "name": "bid_vault_bump",
+            "type": "u8"
+          },
+          {
+            "name": "yield_vault_bump",
+            "type": "u8"
+          },
+          {
+            "name": "fill_deadline",
+            "docs": [
+              "Last moment units can be bought. If the pool is not sold out by then,",
+              "the sale has failed and buyers can take their money back. Zero only on",
+              "pools created before this field existed (no escrow, no refunds).",
+              "DESIGN 6.3a."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "sale_vault",
+            "docs": [
+              "PDA [\"sale_vault\", pool]. Holds primary-sale payments until release or",
+              "refund."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "sale_escrow_total",
+            "docs": [
+              "Payments held in the sale vault. The vault must hold at least this."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "origination_fee_bps",
+            "docs": [
+              "DualMint's origination fee, in basis points of the sale proceeds, taken",
+              "when proceeds are released. Fixed at pool creation."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "processing_fee_bps",
+            "docs": [
+              "DualMint's processing fee, in basis points of each yield deposit (the",
+              "gross cash flow). Fixed at pool creation."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "proceeds_released",
+            "docs": [
+              "Set once the proceeds have left the sale vault."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "sale_vault_bump",
+            "type": "u8"
+          },
+          {
+            "name": "fill_deadline_limit",
+            "docs": [
+              "Latest the fill deadline can ever be, fixed at creation (creation time",
+              "plus `config.max_fill_window`). Extensions cannot go past it."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "primary_paused_at_create",
+            "docs": [
+              "`config.primary_paused_total` when the pool was created. Paused time",
+              "after that is added to the deadline (audit 2026-11, P-L2). DESIGN 6.3a."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "proceeds_recipient_accepted",
+            "docs": [
+              "The proceeds recipient has signed `accept_proceeds_recipient`. Proceeds",
+              "cannot be released before, so a mistyped or unusable address cannot",
+              "receive them (audit 2026-11, P-L3). Cleared when the recipient changes."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "reserved",
+            "type": {
+              "array": [
+                "u8",
+                57
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "PoolClosedForGood",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "pool_id",
+            "type": "u64"
+          },
+          {
+            "name": "units_burned",
+            "type": "u64"
+          },
+          {
+            "name": "swept_to_fee_recipient",
+            "type": "u64"
+          },
+          {
+            "name": "rent_to",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PoolCreated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "pool_id",
+            "type": "u64"
+          },
+          {
+            "name": "unit_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "payment_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "units_total",
+            "type": "u64"
+          },
+          {
+            "name": "issuer",
+            "type": "pubkey"
+          },
+          {
+            "name": "kyc_required",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PoolMetadataUpdated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "symbol",
+            "type": "string"
+          },
+          {
+            "name": "uri",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PoolRolesUpdated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "distributor",
+            "type": "pubkey"
+          },
+          {
+            "name": "proceeds_recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "kyc_required",
+            "type": "bool"
+          },
+          {
+            "name": "proceeds_recipient_accepted",
+            "docs": [
+              "False after the recipient changed: the new one must accept again."
+            ],
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PoolState",
+      "docs": [
+        "Lifecycle of a pool. Moves forward only. DESIGN 6.2."
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Draft"
+          },
+          {
+            "name": "Active"
+          },
+          {
+            "name": "Matured"
+          },
+          {
+            "name": "Closed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PoolStateChanged",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "state",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Position",
+      "docs": [
+        "A holder's entitlement in one pool. Seeds: [\"position\", pool, owner]. DESIGN 5.6.",
+        "",
+        "This is the ledger yield is paid from. `units_wallet` mirrors the owner's",
+        "token account balance, which only this program can change (DESIGN 3.2)."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "units_wallet",
+            "docs": [
+              "Units in the owner's token account."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "units_listed",
+            "docs": [
+              "Owner's units in open sell orders, held in the pool's unit vault."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "units_inventory",
+            "docs": [
+              "Unsold units. Non-zero only for the pool issuer."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "index_snapshot",
+            "docs": [
+              "`pool.yield_index` when this position was last settled."
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "accrued_scaled",
+            "docs": [
+              "Unclaimed yield, scaled by YIELD_SCALE."
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "next_order_id",
+            "docs": [
+              "Next order id for this owner in this pool. Never reused."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "open_orders",
+            "type": "u16"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "rent_payer",
+            "docs": [
+              "Who paid this account's rent; refunded by `close_position`."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "primary_paid",
+            "docs": [
+              "Spare space for future fields without a migration.",
+              "What this wallet paid in the primary sale and has not had refunded.",
+              "The refund amount if the pool fails to fill. DESIGN 6.3a."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "reserved",
+            "type": {
+              "array": [
+                "u8",
+                56
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "PositionClosed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PositionOpened",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PrimaryPurchase",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "phase",
+            "type": "pubkey"
+          },
+          {
+            "name": "buyer",
+            "type": "pubkey"
+          },
+          {
+            "name": "units",
+            "type": "u64"
+          },
+          {
+            "name": "price",
+            "type": "u64"
+          },
+          {
+            "name": "total_paid",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProceedsRecipientAccepted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "proceeds_recipient",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProceedsReleased",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "to_proceeds_recipient",
+            "type": "u64"
+          },
+          {
+            "name": "origination_fee",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProvenanceAmended",
+      "docs": [
+        "Emitted for the first certificate (version 1) and for every amendment."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "version",
+            "type": "u32"
+          },
+          {
+            "name": "certificate_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "agreement_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "issued_by",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProvenanceArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "certificate_hash",
+            "docs": [
+              "SHA-256 of the Proof of Authenticity certificate file."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "certificate_uri",
+            "type": "string"
+          },
+          {
+            "name": "agreement_hash",
+            "docs": [
+              "SHA-256 of the financing agreement file. All zeros if there is none."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "agreement_uri",
+            "type": "string"
+          },
+          {
+            "name": "note",
+            "docs": [
+              "Why the certificate was issued or reissued, e.g. \"operator replaced\".",
+              "May be empty for the first certificate; required for an amendment."
+            ],
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProvenanceRecord",
+      "docs": [
+        "One issued version of a pool's Proof of Authenticity.",
+        "Seeds: [\"provenance\", pool, version]. Append-only: no instruction edits or",
+        "closes a record. DESIGN 5.10, 7.3."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "version",
+            "type": "u32"
+          },
+          {
+            "name": "certificate_hash",
+            "docs": [
+              "SHA-256 of the certificate file."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "certificate_uri",
+            "type": "string"
+          },
+          {
+            "name": "agreement_hash",
+            "docs": [
+              "SHA-256 of the financing agreement file. All zeros if there is none."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "agreement_uri",
+            "type": "string"
+          },
+          {
+            "name": "issued_at",
+            "type": "i64"
+          },
+          {
+            "name": "issued_by",
+            "type": "pubkey"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RolesUpdated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "operator",
+            "type": "pubkey"
+          },
+          {
+            "name": "pauser",
+            "type": "pubkey"
+          },
+          {
+            "name": "kyc_authority",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SalePhase",
+      "docs": [
+        "One primary-sale window for a pool. Seeds: [\"phase\", pool, index]. DESIGN 5.4."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "index",
+            "type": "u16"
+          },
+          {
+            "name": "start_ts",
+            "type": "i64"
+          },
+          {
+            "name": "end_ts",
+            "type": "i64"
+          },
+          {
+            "name": "price",
+            "docs": [
+              "Payment base units per unit."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "phase_cap",
+            "docs": [
+              "Most units this phase may sell."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "sold",
+            "type": "u64"
+          },
+          {
+            "name": "per_wallet_cap",
+            "docs": [
+              "Most units one wallet may buy in this phase. For an allowlisted phase",
+              "the cap in the wallet's merkle leaf is used instead."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "merkle_root",
+            "docs": [
+              "All zeros = public phase. Otherwise the root of the allowlist tree."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "closed",
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SaleRefunded",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "units",
+            "type": "u64"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SetPoolRolesParams",
+      "docs": [
+        "`None` leaves a field unchanged."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "distributor",
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "proceeds_recipient",
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "kyc_required",
+            "type": {
+              "option": "bool"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "SetRolesParams",
+      "docs": [
+        "`None` leaves a role unchanged."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "operator",
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "pauser",
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "kyc_authority",
+            "type": {
+              "option": "pubkey"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "UpdateConfigParams",
+      "docs": [
+        "`None` leaves a field unchanged."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "fee_recipient",
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "fee_bps",
+            "type": {
+              "option": "u16"
+            }
+          },
+          {
+            "name": "max_fee_bps",
+            "type": {
+              "option": "u16"
+            }
+          },
+          {
+            "name": "cpi_guard_enabled",
+            "type": {
+              "option": "bool"
+            }
+          },
+          {
+            "name": "max_order_duration",
+            "type": {
+              "option": "i64"
+            }
+          },
+          {
+            "name": "max_open_orders_per_position",
+            "type": {
+              "option": "u16"
+            }
+          },
+          {
+            "name": "max_origination_fee_bps",
+            "docs": [
+              "Ceilings for new pools' fees. May move either way: a pool's fees are",
+              "fixed when it is created, so a change never touches existing holders."
+            ],
+            "type": {
+              "option": "u16"
+            }
+          },
+          {
+            "name": "max_processing_fee_bps",
+            "type": {
+              "option": "u16"
+            }
+          },
+          {
+            "name": "max_fill_window",
+            "docs": [
+              "Seconds; binds pools created afterwards."
+            ],
+            "type": {
+              "option": "i64"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "UpdatePoolMetadataArgs",
+      "docs": [
+        "`None` leaves a field unchanged."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "name",
+            "type": {
+              "option": "string"
+            }
+          },
+          {
+            "name": "symbol",
+            "type": {
+              "option": "string"
+            }
+          },
+          {
+            "name": "uri",
+            "docs": [
+              "New metadata JSON. Used after `amend_provenance` so the NFT links the",
+              "current certificate."
+            ],
+            "type": {
+              "option": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "YieldClaimed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "paid_by",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "YieldDeposited",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "distributor",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "docs": [
+              "Gross amount the distributor paid in."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "processing_fee",
+            "docs": [
+              "DualMint's processing fee taken from it; holders share the rest."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "yield_index",
+            "type": "u128"
+          },
+          {
+            "name": "yield_deposited_total",
+            "type": "u64"
+          }
+        ]
+      }
+    }
+  ],
+  "constants": [
+    {
+      "name": "BID_VAULT_SEED",
+      "type": "bytes",
+      "value": "[98, 105, 100, 95, 118, 97, 117, 108, 116]"
+    },
+    {
+      "name": "CONFIG_SEED",
+      "type": "bytes",
+      "value": "[99, 111, 110, 102, 105, 103]"
+    },
+    {
+      "name": "KYC_SEED",
+      "type": "bytes",
+      "value": "[107, 121, 99]"
+    },
+    {
+      "name": "MINT_SEED",
+      "type": "bytes",
+      "value": "[109, 105, 110, 116]"
+    },
+    {
+      "name": "ORDER_SEED",
+      "type": "bytes",
+      "value": "[111, 114, 100, 101, 114]"
+    },
+    {
+      "name": "OWNER_ALLOW_SEED",
+      "type": "bytes",
+      "value": "[111, 119, 110, 101, 114, 95, 97, 108, 108, 111, 119]"
+    },
+    {
+      "name": "PAYMENT_MINT_SEED",
+      "type": "bytes",
+      "value": "[112, 97, 121, 109, 101, 110, 116, 95, 109, 105, 110, 116]"
+    },
+    {
+      "name": "PHASE_SEED",
+      "type": "bytes",
+      "value": "[112, 104, 97, 115, 101]"
+    },
+    {
+      "name": "POOL_SEED",
+      "type": "bytes",
+      "value": "[112, 111, 111, 108]"
+    },
+    {
+      "name": "POSITION_SEED",
+      "type": "bytes",
+      "value": "[112, 111, 115, 105, 116, 105, 111, 110]"
+    },
+    {
+      "name": "PROVENANCE_SEED",
+      "type": "bytes",
+      "value": "[112, 114, 111, 118, 101, 110, 97, 110, 99, 101]"
+    },
+    {
+      "name": "RECEIPT_SEED",
+      "type": "bytes",
+      "value": "[114, 101, 99, 101, 105, 112, 116]"
+    },
+    {
+      "name": "UNIT_VAULT_SEED",
+      "type": "bytes",
+      "value": "[117, 110, 105, 116, 95, 118, 97, 117, 108, 116]"
+    },
+    {
+      "name": "YIELD_VAULT_SEED",
+      "type": "bytes",
+      "value": "[121, 105, 101, 108, 100, 95, 118, 97, 117, 108, 116]"
+    }
+  ]
+}
